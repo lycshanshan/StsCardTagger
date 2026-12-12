@@ -1,0 +1,6 @@
+/public/library/
+/exporter/.godot/
+/exporter/*.uid
+/data/
+__pycache__/
+*.pyc

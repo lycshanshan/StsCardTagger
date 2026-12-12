@@ -1,0 +1,47 @@
+/* 卡面以原版图鉴的宽高比排版，文字大小跟随单张卡片。 */
+.face {position:relative;isolation:isolate;width:100%;aspect-ratio:300/422;container-type:inline-size;text-align:center;user-select:none;pointer-events:none;color:#fff;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-shadow:0 .65cqw .55cqw #120f15;--frame:grayscale(1) brightness(1.18);--rim:grayscale(1) brightness(.94)}
+.face.ironclad {--frame:saturate(.93) hue-rotate(7deg)}
+.face.silent {--frame:hue-rotate(117deg) saturate(.62) brightness(1.2)}
+.face.regent {--frame:hue-rotate(48deg) saturate(1.55) brightness(1.38)}
+.face.necrobinder {--frame:hue-rotate(-25deg) saturate(.84) brightness(1.24)}
+.face.defect {--frame:hue-rotate(211deg) saturate(.93) brightness(1.22)}
+.face.fool {--frame:hue-rotate(66deg) saturate(1.1) brightness(1.65)}
+.face.curse {--frame:grayscale(.95) brightness(.62)}
+.face.quest {--frame:none}
+.face.Uncommon {--rim:hue-rotate(11deg) saturate(1.1)}
+.face.Rare {--rim:hue-rotate(215deg) saturate(1.6) brightness(1.22)}
+.face.Event {--rim:hue-rotate(-46deg) brightness(.98)}
+.face.Status {--rim:hue-rotate(-132deg) saturate(.45) brightness(.87)}
+.face.Curse {--rim:hue-rotate(98deg) brightness(.9)}
+.face.Quest {--rim:hue-rotate(187deg) saturate(1.7)}
+.face>img,.face-title,.plaque,.price,.words {display:block;position:absolute}
+.outer {inset:0;height:100%;width:100%;filter:var(--frame)}
+.picture {left:7.4%;top:9%;width:85.2%;height:45%;object-fit:cover}
+.attack .picture {clip-path:polygon(0 0,100% 0,100% 80%,60% 100%,40% 100%,0 80%)}
+.power .picture {border-radius:0 0 26% 26% / 0 0 40% 40%}
+.rim {width:91.7%;height:49.75%;left:4.15%;top:11.25%;filter:var(--rim)}
+.banner {top:3.1%;left:-4.5%;width:109%;height:16.5%;filter:var(--rim) drop-shadow(0 1cqw .7cqw #0005)}
+.face-title {width:82%;top:3.5%;left:9%;height:12%;display:grid;place-items:center;font-weight:800;white-space:nowrap;color:#fff8e7;line-height:1;text-shadow:0 .7cqw .4cqw #15141b,0 0 1.2cqw #19171e,-.35cqw -.35cqw .45cqw #21212a}
+.face-title.up,.ink-green {color:#97f799}
+.plaque {left:38.5%;width:23%;height:9.4%;top:50%;z-index:1;font-weight:800;font-size:6.65cqw;display:grid;place-items:center;color:#191d22;text-shadow:none}
+.plaque:before {position:absolute;content:'';inset:0;background:center/100% 100% url("library/ui/plaque.png");filter:var(--rim);z-index:-1}
+.price {top:-3.4%;left:-4.8%;width:22%;display:flex;align-items:center;flex-direction:column}
+.orb {display:inline-grid;place-items:center;vertical-align:middle;aspect-ratio:1;width:23px;font-size:14px;font-weight:850;line-height:1;background-position:center;background-size:contain;background-repeat:no-repeat;color:#fff;text-shadow:1px 1px 2px #150f10,-1px -1px 1px #291523,0 0 3px #171721}
+.price .orb {width:100%;font-size:12cqw;text-shadow:0 1cqw .6cqw #120f12,0 0 1.1cqw #171518,-.5cqw -.5cqw .5cqw #261827}
+.price .orb+.orb {margin-top:-2cqw;margin-left:-4cqw}
+.words {left:9%;top:60%;width:82%;height:30%;display:flex;align-items:center;justify-content:center;font-size:7.85cqw;line-height:1.33;font-weight:600;letter-spacing:.01em;white-space:pre-line;text-wrap:pretty}
+.words>span {display:block;width:100%;max-height:100%;overflow-wrap:anywhere}
+.anc .picture {inset:0;width:100%;height:100%;clip-path:none;border-radius:8%}
+.anc .outer {filter:sepia(1) brightness(.82)}
+.anc-bg {width:90%;left:5%;height:48%;top:45%;opacity:.9;filter:brightness(.18) sepia(.25) hue-rotate(165deg)}
+.anc .plaque:before {filter:sepia(.7) brightness(1.25)}
+.words {text-shadow:0 .6cqw .8cqw #171518}
+.anc .banner {filter:none;top:0;height:20%}
+.anc .words {text-shadow:0 1px 2px #000,0 0 4px #000}
+em {font-style:normal}
+.ink-gold {color:#ffda77}
+.ink-blue {color:#84c6ff}
+.ink-purple {color:#dea4ff}
+img.inline {display:inline-block;height:1.12em;vertical-align:-.18em}
+.compare-big {display:flex;justify-content:center;align-items:center;gap:7%;padding:4% 0}
+.compare-big>div {width:min(43%,35vh)}

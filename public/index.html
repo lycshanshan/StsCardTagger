@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡牌图鉴 · StsCardTagger</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cards.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.svg" alt="">尖塔标签库</div>
+  <nav><button data-do="cards" class="active"><i data-icon="cards"></i>卡牌图鉴</button><button data-do="tags"><i data-icon="tag"></i>标签管理</button></nav>
+  <div class="spacer"></div>
+  <span id="save" role="status">正在载入</span>
+  <div class="cluster undo"><button data-do="undo" title="撤销 Ctrl+Z" disabled><i data-icon="undo"></i></button><button data-do="redo" title="重做 Ctrl+Y" disabled><i data-icon="redo"></i></button></div>
+  <button data-do="import" class="line"><i data-icon="upload"></i>导入</button>
+  <button data-do="export" class="gold"><i data-icon="download"></i>导出<i data-icon="down"></i></button>
+</header>
+<main id="catalog">
+  <aside id="filters">
+    <div class="panel-head"><i data-icon="filter"></i><h2>筛选</h2><button data-do="reset" class="text"><i data-icon="reset"></i>重置</button><button data-do="collapse-left" title="收起筛选"><i data-icon="left"></i></button></div>
+    <div id="filter-list" class="scroll"></div>
+    <div class="foot"><i data-icon="book"></i>杀戮尖塔 2 <span id="version"></span></div>
+  </aside>
+  <section class="collection">
+    <div id="toolbar">
+      <div class="row">
+        <button class="show-left line" data-do="collapse-left" title="展开筛选"><i data-icon="filter"></i></button>
+        <label class="search"><i data-icon="search"></i><input type="search" placeholder="搜索卡名、效果、关键词或 ID" id="query" autocomplete="off"><kbd>/</kbd></label>
+        <button class="line" data-do="batch"><i data-icon="batch"></i><span>批量标注</span></button>
+        <button class="show-right line" data-do="collapse-right" title="展开标注"><i data-icon="right"></i></button>
+      </div>
+      <div class="row controls">
+        <div class="seg"><button data-do="regular" class="active">常规牌</button><button data-do="full">完整图鉴</button></div>
+        <span id="total"></span>
+        <div class="spacer"></div>
+        <div class="cluster sort"><select id="order" aria-label="排序"><option value="default">图鉴顺序</option><option value="name">名称</option><option value="cost">费用</option><option value="rarity">稀有度</option><option value="count">标签数</option></select><button data-do="direction" title="切换排序方向"><i data-icon="sort"></i></button></div>
+        <label class="size" title="卡面大小"><i data-icon="grid"></i><input type="range" id="size" min="142" max="278" step="4" value="190" aria-label="卡面大小"></label>
+      </div>
+      <div id="selection" hidden></div>
+    </div>
+    <div id="viewport" class="scroll"><div id="grid"></div></div>
+  </section>
+  <aside id="inspector"></aside>
+</main>
+<main id="manager" hidden></main>
+<dialog id="modal"></dialog>
+<div id="notice" role="status" hidden></div>
+<input id="file" type="file" accept=".json,.xlsx,.zip" multiple hidden>
+</body>
+</html>

@@ -1,0 +1,11 @@
+config_version=5
+
+[application]
+config/name="StsCardTaggerLibrary"
+run/main_scene="res://export.tscn"
+
+[dotnet]
+project/assembly_name="Library"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
