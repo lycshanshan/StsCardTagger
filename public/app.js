@@ -1,23 +1,28 @@
-import {actions,db,start,$,dialog,notify} from './store.js'
+import {actions,db,start,$,notify} from './store.js'
 import {icon,esc} from './view.js'
 import {renderCards} from './catalog.js'
 import {renderManager} from './manager.js'
+import {renderSimulator} from './simulator.js'
 
 document.querySelectorAll('[data-icon]').forEach(el => {el.outerHTML=icon(el.dataset.icon)})
 const catalog = $('#catalog')
 const manager = $('#manager')
+const simulator = $('#simulator')
 
-db.render = () => catalog.hidden ? renderManager() : renderCards()
-function navigate(tags) {
-  catalog.hidden=tags
-  manager.hidden=!tags
-  $('nav [data-do=cards]').classList.toggle('active',!tags)
-  $('nav [data-do=tags]').classList.toggle('active',tags)
-  document.title = (tags?'标签管理':'卡牌图鉴') + ' · StsCardTagger'
-  db.render()
+const tabs = {cards:[catalog,renderCards],tags:[manager,renderManager],simulate:[simulator,renderSimulator]}
+db.render = renderCards
+for (const [key,[page,render]] of Object.entries(tabs)) {
+  actions[key] = () => {
+    for (const [other] of Object.values(tabs)) other.hidden = other!==page
+    for (const item of document.querySelectorAll('nav button')) {
+      item.classList.toggle('active',item.dataset.do===key)
+      if (item.dataset.do===key) document.title=item.textContent+' · StsCardTagger'
+    }
+    $('#sim-nav').hidden=simulator.hidden
+    db.render = render
+    db.render()
+  }
 }
-actions.cards = () => navigate(false)
-actions.tags = () => navigate(true)
 
 async function init() {
   try {
@@ -35,8 +40,15 @@ async function init() {
     catch (error) {notify(error.message);console.error(error)}
   })
   document.addEventListener('keydown',e=>{
-    if (dialog.open || e.target.matches('input,textarea,select')) return
+    if (document.querySelector('dialog[open]') || e.target.matches('input,textarea,select')) return
     const key = e.key.toLowerCase()
+    if (!simulator.hidden) {
+      if (key==='/' && $('#sim-add:not(:disabled)')) {
+        e.preventDefault()
+        actions.simAdd()
+      }
+      return
+    }
     if ((e.ctrlKey || e.metaKey) && ['z','y'].includes(key)) {
       e.preventDefault()
       if (key==='y' || e.shiftKey) actions.redo()

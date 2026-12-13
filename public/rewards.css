@@ -1,0 +1,199 @@
+#sim-nav {display:flex;align-items:center;gap:18px}
+#sim-nav:not([hidden])~* {display:none}
+#simulator {font-variant-numeric:tabular-nums;grid-template-columns:clamp(235px,20vw,315px) minmax(0,1fr) clamp(226px,21vw,320px)}
+#simulator h3 {margin:0}
+#simulator .panel-head {padding:0 16px;gap:9px}
+#simulator .panel-head h2 span {font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.sim-setup {grid-column:1/-1;display:flex;padding:32px;background:radial-gradient(ellipse at 50% 42%,#252830,transparent 68%)}
+.sim-setup section {width:min(880px,100%);margin:auto}
+.sim-setup h1 {font-size:27px;margin-bottom:3px}
+.sim-setup .sub {font-size:14px}
+.sim-setup .row {gap:18px;min-height:50px}
+.sim-setup .row select {width:120px}
+.sim-setup .gold {height:44px;min-width:156px;margin-left:auto;font-size:15px}
+.sim-heroes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.sim-heroes button {position:relative;border-radius:14px;overflow:hidden;padding:0;height:clamp(144px,22vh,230px);border:2px solid #343840;background:var(--panel)}
+.sim-heroes button>img {width:100%;height:100%;object-fit:cover;opacity:.71;transition:opacity .16s}
+.sim-heroes button:hover>img,.sim-heroes button[aria-pressed=true]>img {opacity:1}
+.sim-heroes button[aria-pressed=true] {border-color:var(--gold);box-shadow:0 0 18px #ffc16d18}
+.sim-heroes span {display:flex;align-items:center;gap:9px;position:absolute;inset:auto 0 0;padding:30px 16px 14px;background:linear-gradient(transparent,#0c0e15ee 85%);color:#fff;font-size:17px;font-weight:600;text-shadow:0 2px 5px #000}
+.sim-heroes span svg {display:none}
+.sim-heroes [aria-pressed=true] svg {display:block;background:var(--gold);color:#272117;margin-left:auto;border-radius:50%;padding:3px;width:24px;height:24px;stroke-width:3}
+.sim-deck>.row {padding:7px 10px 6px 16px;justify-content:space-between}
+.sim-deck h3 small {margin-left:4px}
+.sim-deck footer,.sim-scores footer {padding:13px 12px;justify-content:space-between;gap:3px}
+.sim-deck footer button {font-size:13px;padding:0 7px}
+.sim-deck footer svg {width:15px}
+#deck-list {padding:0 10px 12px}
+.sim-deck-row {display:flex;align-items:center;gap:2px;min-height:50px;border-bottom:1px solid #2b3039;font-size:13px}
+.sim-deck-row>span {min-width:18px;text-align:center}
+.sim-deck-row button:has(>svg:only-child) {min-height:26px;padding:0 3px}
+.sim-deck-row button:last-child {color:#8c92a0}
+.sim-deck-row button:last-child:hover {color:#ff9888}
+.sim-deck-row svg {width:13px;height:13px}
+.sim-name {flex:1;min-width:0;padding:5px;gap:7px;text-align:left;justify-content:flex-start;overflow-wrap:anywhere;line-height:1.35}
+.sim-name small,.sim-result strong+small {display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.sim-name img,.sim-prospect img,.sim-result img,.sim-contributor img,.sim-table img {width:39px;height:32px;object-fit:cover;border-radius:5px;flex:none}
+:is(#simulator,.sim-table,.sim-result) .Rare:not(.face) {color:#f3c270}
+:is(#simulator,.sim-table,.sim-result) .Uncommon:not(.face) {color:#77cddf}
+.sim-scores {border:0;border-left:1px solid var(--line)}
+#score-list {padding:5px 13px}
+.sim-score {width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 63px;justify-items:start;gap:8px;padding:10px 7px;font-variant-numeric:tabular-nums}
+.sim-score strong {color:var(--fg);justify-self:end;font-size:13px}
+.sim-score .badge {text-align:left;white-space:normal}
+.sim-meter {height:4px;background:#30353f;border-radius:3px;grid-column:1/-1;width:100%}
+.sim-meter span {display:block;border-radius:inherit;height:100%;background:var(--gold)}
+.sim-scores footer button {width:100%;gap:10px;color:var(--gold);min-height:40px}
+.sim-scores footer svg:last-child {width:15px}
+.sim-zero {text-align:center;display:flex;flex-direction:column;align-items:center;color:var(--muted);padding:42px 12px;gap:7px}
+.sim-zero svg {width:26px;height:26px;margin-bottom:6px}
+.sim-zero strong {font-weight:500}
+#zero-list {margin-top:10px;border-top:1px solid var(--line)}
+#zero-list summary {justify-content:space-between;padding:10px 6px;color:var(--muted)}
+#zero-list .sim-meter {display:none}
+.sim-stage {min-width:0;min-height:0;display:flex;flex-direction:column;container-type:inline-size}
+.sim-center {padding:22px clamp(12px,3.5cqw,36px) 28px;display:flex;flex-direction:column;align-items:stretch}
+.sim-center>* {flex-shrink:0;width:100%;max-width:1060px;margin-inline:auto}
+.sim-config {display:grid;align-items:center;grid-template-columns:auto 1fr;gap:9px 20px;font-size:13px;color:var(--muted)}
+.sim-config .choices button {min-height:35px;padding:0 5px}
+.sim-config .choices button.active {box-shadow:inset 0 0 0 1px #efc58314}
+.sim-rarity {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:16px 0}
+.sim-rarity b {font-weight:500}
+.sim-rarity span:last-child {margin-left:auto}
+.sim-generate {height:43px;font-size:15px;margin-bottom:25px}
+.sim-preview {border-top:1px solid var(--line);padding-top:14px}
+.sim-preview>.row {margin-bottom:5px}
+.sim-prospect {display:grid;grid-template-columns:minmax(0,1fr) 95px 110px;align-items:center;text-align:right;width:100%;padding:8px 10px;border-bottom:1px solid #262a33;border-radius:0;font-size:13px}
+.sim-prospect.labels {font-size:12px;color:var(--muted)}
+.sim-prospect>span:first-child {display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.sim-prospect>span strong {flex-shrink:0;font-weight:500}
+.sim-prospect>strong {color:var(--fg)}
+.sim-prospect img {width:48px;height:36px}
+.sim-prospect .badges {margin-left:6px}
+.rise {color:var(--green)}
+.fall {color:#ff9a88}
+.sim-center:has(.sim-reward) {background:radial-gradient(ellipse at center,#292728 0%,transparent 72%);padding-top:0}
+.sim-reward {text-align:center;margin-block:auto;padding:12px 0}
+.sim-reward h1 {letter-spacing:.08em;color:#ffe4b0;font-size:25px}
+.sim-reward p {margin-top:6px}
+.sim-offer {display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:20px 1cqw;margin:clamp(17px,4vh,50px) auto}
+.sim-take {display:flex;flex-direction:column;padding:10px 1.1cqw;min-width:0;gap:8px;flex:0 0 min(32%,286px,31vh);transition:transform .15s,background .15s}
+.sim-take .face {filter:drop-shadow(0 6px 5px #0007)}
+.sim-take .badges {justify-content:center}
+.sim-take:hover:not(:disabled) {transform:translateY(-5px);background:#edc78709}
+.sim-take:hover .face {filter:drop-shadow(0 0 10px #ffcd7552)}
+.card-rate {font-size:12px;color:var(--muted);margin-top:8px}
+.card-rate b {color:var(--gold);font-size:13px}
+.sim-skip {min-width:135px;min-height:38px}
+.count-4 .sim-take {flex-basis:min(24%,253px,31vh)}
+.count-5 .sim-take {flex-basis:min(19%,206px);padding-inline:.85cqw}
+.count-1 .sim-take,.count-2 .sim-take {flex-basis:min(46%,280px,31vh)}
+@media (min-width:1140px) {
+  #simulator:has(.sim-stage[data-size="5"]) {grid-template-columns:clamp(235px,17vw,300px) minmax(0,1fr) clamp(226px,18vw,310px)}
+}
+@media (max-height:820px) {
+  .sim-center {padding-block:14px}
+  .sim-config {row-gap:6px}
+  .sim-rarity {padding:10px 0}
+  .sim-preview {padding-top:7px}
+  .sim-generate {margin-bottom:12px}
+  .sim-prospect {padding-block:5px}
+  .sim-prospect img {height:29px;width:39px}
+  .sim-reward {padding:0}
+  .sim-offer {margin:14px auto}
+}
+@container (max-width:700px) {
+  .sim-offer:is(.count-5,.count-4) .card-rate {margin-top:0}
+  .sim-offer:is(.count-5,.count-4) .sim-take {gap:4px}
+  .sim-offer:is(.count-5,.count-4) {gap:0 1.25%;margin:8px auto}
+  .sim-reward:has(.count-5,.count-4) {padding:0;display:flex;flex-direction:column}
+  .sim-reward:has(.count-5,.count-4) .sim-skip {order:-1;min-width:0;align-self:flex-end;margin-bottom:-38px;z-index:1}
+  .count-5 {max-width:clamp(355px,calc(110vh - 400px),510px)}
+  .count-5 .sim-take {flex-basis:32%}
+  @media (max-height:820px) {
+    .sim-center:has(.count-5,.count-4) {padding-bottom:0}
+    .sim-offer:is(.count-5,.count-4) .sim-take {padding-block:6px}
+    .sim-offer:is(.count-5,.count-4) .card-rate {font-size:0}
+    .sim-offer:is(.count-5,.count-4) .badge {font-size:11px;padding:0 5px}
+  }
+}
+@container (max-width:730px) {
+  .sim-prospect .badges {display:none}
+  .sim-rarity {gap:6px 10px}
+  .sim-config {gap:8px 11px}
+}
+@container (max-width:620px) {
+  .count-4 {max-width:clamp(254px,calc(76vh - 274px),351px)}
+  .count-4 .sim-take {flex-basis:46%}
+}
+@container (max-width:515px) {
+  .sim-config {grid-template-columns:minmax(0,1fr);gap:6px}
+  .sim-config>span {margin-top:3px;font-size:12px}
+  .sim-config .choices {gap:3px}
+  .sim-config .choices button {padding:0 2px;font-size:12px}
+  .sim-stage .panel-head small {display:none}
+  .sim-prospect {grid-template-columns:minmax(0,1fr) 74px 93px;padding-inline:0;font-size:12px}
+  .sim-prospect img {display:none}
+  .sim-stage .sim-reward h1 {font-size:20px}
+  .sim-stage .sim-reward:has(.count-5,.count-4) {text-align:left}
+  .sim-stage .sim-take {text-align:center}
+  .sim-offer .card-rate {font-size:0}
+  .sim-offer .badge {font-size:11px;padding:0 5px}
+  .sim-rarity span:last-child {margin-left:0}
+}
+@media (max-width:1220px) {
+  .sim-name img {width:27px;height:29px}
+  .sim-deck-row {gap:0}
+  .sim-deck-row button:has(>svg:only-child) {padding:0 2px}
+  #deck-list {padding:0 5px}
+  .sim-score {grid-template-columns:minmax(0,1fr) auto 54px;gap:5px;padding:9px 4px}
+  #score-list {padding:5px 10px}
+}
+@media(max-width:1040px) {
+  header .brand {font-size:0;gap:0}
+  body header nav {gap:9px}
+  header nav button {font-size:14px}
+  #sim-nav small {display:none}
+}
+dialog.sim-viewer[open] {display:flex;flex-direction:column}
+.sim-viewer .meta {margin:0 12px 0 0}
+.sim-viewer .scroll {padding:6px 25px 22px}
+.sim-viewer .compare-big {flex-wrap:wrap;row-gap:25px}
+.sim-viewer .badges small {margin-left:auto}
+.sim-tag-info h3 {margin:22px 0 7px;color:var(--fg)}
+.sim-tag-info>.sub {margin-top:8px}
+.sim-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:6px}
+.sim-facts div {background:#242932;border-radius:7px;color:var(--muted);font-size:12px;padding:10px}
+.sim-facts b {display:block;color:var(--gold);font-size:16px}
+.sim-contributor {display:flex;width:100%;justify-content:flex-start;padding:5px 0}
+.sim-contributor b {margin-left:auto}
+.sim-tag-info>.line {width:100%}
+dialog.sim-odds {width:min(1080px,96vw)}
+.sim-odds .content,.sim-add-modal .content {height:min(76vh,800px);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.sim-table-tools select,#sim-pool {max-width:142px;width:auto;font-size:13px}
+.sim-table-tools .seg button {min-width:73px}
+.sim-table-tools .search {min-width:120px}
+#prob-results,#sim-results {border:1px solid #343a46;border-radius:9px}
+.sim-table {font-variant-numeric:tabular-nums}
+.sim-table :is(th,td):nth-child(n) {padding:6px 12px;width:auto;max-width:none;text-align:right;white-space:nowrap}
+.sim-table :is(th,td):first-child {text-align:left;width:47%;white-space:normal}
+.sim-table td:first-child {color:var(--fg)}
+.sim-table th button,.sim-table td button {padding:0;min-height:30px;text-align:left;justify-content:flex-start}
+.sim-table td button {width:100%;gap:10px}
+.sim-table td button .badges {margin-top:3px}
+.sim-table td button strong {font-weight:500}
+.sim-table td button svg {width:14px;color:var(--muted)}
+.sim-table .badge {overflow-wrap:anywhere}
+.sim-table td>strong {color:var(--gold)}
+.sim-result {display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 10px}
+.sim-result button:first-child {flex:0 0 165px;text-align:left;justify-content:flex-start;padding:0;gap:10px}
+.sim-result small {white-space:nowrap;display:block}
+.sim-result .badges {flex:1}
+.sim-result .line {font-size:13px;white-space:nowrap}
+.sim-result .line svg {width:15px}
+@media(max-width:965px) {
+  .sim-table :is(th,td):nth-child(n) {padding:6px}
+  .sim-table-tools {gap:6px}
+  .sim-table-tools select {max-width:120px}
+}
+

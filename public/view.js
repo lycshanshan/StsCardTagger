@@ -1,6 +1,8 @@
 import {pools,types,rarities,fixed} from './model.js'
 
 const paths = {
+  dice:'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z M7.5 7.5h.2m8.6 0h.2m-4.6 4.5h.2m-4.6 4.5h.2m8.6 0h.2',
+  chart:'M3 20h18M6 16v-5m6 5V4m6 12V8',
   cards:'M7 5 3 7l3 14 4-1 M9 3h11v16H9z M12 11l2.5-3 2.5 3-2.5 3z',
   tag:'M3 4v7l10 10 8-8L11 3H4Z M8 7a1 1 0 1 0 .1 0',
   filter:'M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 4v4m6 2v4m-7 2v4',

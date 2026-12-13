@@ -7,13 +7,19 @@
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="rewards.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 <header>
   <div class="brand"><img src="logo.svg" alt="">尖塔标签库</div>
-  <nav><button data-do="cards" class="active"><i data-icon="cards"></i>卡牌图鉴</button><button data-do="tags"><i data-icon="tag"></i>标签管理</button></nav>
+  <nav>
+    <button data-do="cards" class="active"><i data-icon="cards"></i>卡牌图鉴</button>
+    <button data-do="tags"><i data-icon="tag"></i>标签管理</button>
+    <button data-do="simulate"><i data-icon="dice"></i>奖励模拟</button>
+  </nav>
   <div class="spacer"></div>
+  <div id="sim-nav" hidden><small>刷新页面将清空本局</small><button class="line" data-do="restartSim" hidden><i data-icon="reset"></i>新开一局</button></div>
   <span id="save" role="status">正在载入</span>
   <div class="cluster undo"><button data-do="undo" title="撤销 Ctrl+Z" disabled><i data-icon="undo"></i></button><button data-do="redo" title="重做 Ctrl+Y" disabled><i data-icon="redo"></i></button></div>
   <button data-do="import" class="line"><i data-icon="upload"></i>导入</button>
@@ -47,6 +53,7 @@
   <aside id="inspector"></aside>
 </main>
 <main id="manager" hidden></main>
+<main id="simulator" hidden></main>
 <dialog id="modal"></dialog>
 <div id="notice" role="status" hidden></div>
 <input id="file" type="file" accept=".json,.xlsx,.zip" multiple hidden>
